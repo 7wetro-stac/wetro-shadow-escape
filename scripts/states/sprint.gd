@@ -1,6 +1,5 @@
 extends PlayerState
 
-
 func physics_update(delta: float) -> void:
 	if not player.is_on_floor():
 		machine.change(&"fall")
@@ -20,9 +19,8 @@ func physics_update(delta: float) -> void:
 			return
 		player.facing = int(player.input_dir)
 	player.move_ground(delta)
-	if player.speed_ramp < Tuning.SPRINT_RAMP - Tuning.RAMP_HYSTERESIS:
+	if player.speed_ramp < Tuning.SPRINT_RAMP - Tuning.RAMP_HYSTERESIS or player.stamina <= Tuning.STAMINA.sprint_min:
 		machine.change(&"run")
-
 
 func can_jump() -> bool:
 	return true

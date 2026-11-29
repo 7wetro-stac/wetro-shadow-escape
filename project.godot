@@ -23,3 +23,7 @@ textures/vram_compression/import_etc2_astc=true
 
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
+
+[autoload]
+
+SlowMo="*res://scripts/fx/slow_mo.gd"
