@@ -16,8 +16,9 @@ size = Vector2(200, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_platform3"]
 size = Vector2(260, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
-size = Vector2(24, 76)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 16.0
+height = 76.0
 
 [node name="TestLevel" type="Node2D"]
 
@@ -38,6 +39,7 @@ position = Vector2(0, 560)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("RectangleShape2D_ground")
+one_way_collision = false
 
 [node name="Body" type="Polygon2D" parent="Ground"]
 polygon = PackedVector2Array(-1600, -40, 1600, -40, 1600, 40, -1600, 40)
@@ -52,6 +54,7 @@ position = Vector2(-380, 420)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
 shape = SubResource("RectangleShape2D_platform1")
+one_way_collision = false
 
 [node name="Body" type="Polygon2D" parent="Platform1"]
 polygon = PackedVector2Array(-120, -10, 120, -10, 120, 10, -120, 10)
@@ -66,6 +69,7 @@ position = Vector2(-20, 330)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
 shape = SubResource("RectangleShape2D_platform2")
+one_way_collision = false
 
 [node name="Body" type="Polygon2D" parent="Platform2"]
 polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
@@ -80,6 +84,7 @@ position = Vector2(360, 240)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
 shape = SubResource("RectangleShape2D_platform3")
+one_way_collision = false
 
 [node name="Body" type="Polygon2D" parent="Platform3"]
 polygon = PackedVector2Array(-130, -10, 130, -10, 130, 10, -130, 10)
@@ -99,7 +104,7 @@ script = ExtResource("3_anim")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 position = Vector2(0, -38)
-shape = SubResource("RectangleShape2D_player")
+shape = SubResource("CapsuleShape2D_player")
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -120)
@@ -119,7 +124,7 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 44.0
 grow_horizontal = 2
-text = "Drag to run  |  Push far to sprint  |  Up to jump  |  Hold down to charge, release to launch"
+text = "Drag to run  |  Push far to sprint  |  Up to jump  |  Reverse at speed to backflip  |  Hold down to charge, release to launch"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_colors/font_color = Color(0.82, 0.9, 1, 0.95)

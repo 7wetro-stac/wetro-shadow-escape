@@ -1,0 +1,23 @@
+Changed files:
+
+scripts/stickman.gd
+scripts/tuning.gd
+scripts/stickman_anim.gd
+scripts/states/player_state.gd
+scripts/states/state_machine.gd
+scripts/states/idle.gd
+scripts/states/run.gd
+scripts/states/sprint.gd
+scripts/states/skid.gd
+scripts/states/jump.gd
+scripts/states/fall.gd
+scripts/states/land.gd
+scripts/states/crouch_charge.gd
+scripts/states/backflip_turn.gd
+scripts/rig/limb_draw.gd
+scripts/rig/pose_util.gd
+scripts/rig/stickman_pose.gd
+scripts/rig/flip_pose.gd
+scripts/rig/dust_system.gd
+scenes/test_level.tscn
+CHANGES.txt
