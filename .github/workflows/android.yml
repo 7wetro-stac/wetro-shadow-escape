@@ -26,6 +26,8 @@ jobs:
           echo 'export/android/debug_keystore_user = "androiddebugkey"' >> $F
           echo 'export/android/debug_keystore_pass = "android"' >> $F
           cat $F
+          cp $F ~/.config/godot/editor_settings-4.3.tres
+          echo HOME=$HOME; ls -la ~/.config/godot
       - name: Export APK
         run: |
           mkdir -p build
