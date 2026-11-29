@@ -1,0 +1,31 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore /root/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          godot --headless --editor --quit || true
+          S=~/.config/godot/editor_settings-4.tres
+          echo 'export/android/android_sdk_path = "/usr/lib/android-sdk"' >> $S
+          echo 'export/android/debug_keystore = "/root/debug.keystore"' >> $S
+          echo 'export/android/debug_keystore_user = "androiddebugkey"' >> $S
+          echo 'export/android/debug_keystore_pass = "android"' >> $S
+      - name: Export APK
+        run: |
+          mkdir -p build
+          godot --headless --export-debug "Android" build/wetro.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wetro-apk
+          path: build/wetro.apk
