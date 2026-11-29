@@ -10,30 +10,29 @@ jobs:
       image: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-      - name: Setup
+      - name: Setup SDK
+        shell: bash
         run: |
-          mkdir -p ~/.local/share/godot/export_templates
-          mv /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/
           yes | sdkmanager --sdk_root=/usr/lib/android-sdk --licenses > /dev/null || true
           sdkmanager --sdk_root=/usr/lib/android-sdk "platforms;android-34" "build-tools;34.0.0"
-          echo "JAVA: $(readlink -f $(which java))"
-          echo "JAVA_HOME=$JAVA_HOME ANDROID_HOME=$ANDROID_HOME"
-          ls -la /root/debug.keystore /usr/lib/android-sdk || true
-          ls /usr/lib/android-sdk/build-tools /usr/lib/android-sdk/platforms || true
-      - name: Export APK
-        env:
-          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /root/debug.keystore
-          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
-          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
-          ANDROID_HOME: /usr/lib/android-sdk
-          ANDROID_SDK_ROOT: /usr/lib/android-sdk
-        run: |
-          export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
-          echo "Using JAVA_HOME=$JAVA_HOME"
-          mkdir -p build
           ln -sfn /usr/lib/android-sdk/cmdline-tools/cmdline-tools /usr/lib/android-sdk/cmdline-tools/latest || true
-          godot --headless --verbose --export-debug "Android" build/wetro.apk 2>&1 | tail -100
+      - name: Export APK
+        shell: bash
+        env:
+          HOME: /root
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-debug "Android" build/wetro.apk 2>&1 | tee build/export.log
+          test -f build/wetro.apk
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: export-log
+          path: build/export.log
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: wetro-apk
           path: build/wetro.apk
+          if-no-files-found: error
