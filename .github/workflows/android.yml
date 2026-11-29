@@ -31,7 +31,8 @@ jobs:
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
           echo "Using JAVA_HOME=$JAVA_HOME"
           mkdir -p build
-          godot --headless --export-debug "Android" build/wetro.apk
+          ln -sfn /usr/lib/android-sdk/cmdline-tools/cmdline-tools /usr/lib/android-sdk/cmdline-tools/latest || true
+          godot --headless --verbose --export-debug "Android" build/wetro.apk 2>&1 | tail -100
       - uses: actions/upload-artifact@v4
         with:
           name: wetro-apk
