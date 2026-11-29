@@ -14,6 +14,8 @@ jobs:
         run: |
           mkdir -p ~/.local/share/godot/export_templates
           mv /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/
+          yes | sdkmanager --sdk_root=/usr/lib/android-sdk --licenses > /dev/null || true
+          sdkmanager --sdk_root=/usr/lib/android-sdk "platforms;android-34" "build-tools;34.0.0"
           echo "JAVA: $(readlink -f $(which java))"
           echo "JAVA_HOME=$JAVA_HOME ANDROID_HOME=$ANDROID_HOME"
           ls -la /root/debug.keystore /usr/lib/android-sdk || true
