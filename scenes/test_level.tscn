@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/stickman.gd" id="1_stickman"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2_joystick"]
+[ext_resource type="Script" path="res://scripts/stickman_anim.gd" id="3_anim"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(3200, 80)
@@ -93,6 +94,9 @@ position = Vector2(0, 520)
 script = ExtResource("1_stickman")
 joystick_path = NodePath("../UI/Joystick")
 
+[node name="Rig" type="Node2D" parent="Player"]
+script = ExtResource("3_anim")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 position = Vector2(0, -38)
 shape = SubResource("RectangleShape2D_player")
@@ -115,7 +119,7 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 44.0
 grow_horizontal = 2
-text = "Drag the left stick to run  |  Push far to sprint  |  Push up to jump"
+text = "Drag to run  |  Push far to sprint  |  Up to jump  |  Hold down to charge, release to launch"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_colors/font_color = Color(0.82, 0.9, 1, 0.95)
