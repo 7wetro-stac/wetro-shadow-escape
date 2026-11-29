@@ -22,6 +22,7 @@ jobs:
           HOME: /root
         run: |
           mkdir -p build
+          godot --headless --editor --quit || true
           godot --headless --verbose --export-debug "Android" build/wetro.apk 2>&1 | tee build/export.log
           test -f build/wetro.apk
       - name: Upload log
