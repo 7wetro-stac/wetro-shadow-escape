@@ -1,11 +1,9 @@
 extends PlayerState
 
-var timer := 0.0
-
+var timer: float = 0.0
 
 func enter(_previous: StringName) -> void:
 	timer = 0.0
-
 
 func physics_update(delta: float) -> void:
 	timer += delta
@@ -18,11 +16,10 @@ func physics_update(delta: float) -> void:
 			machine.change(&"backflip_turn")
 			return
 		player.facing = int(player.input_dir)
-		machine.change(&"sprint" if player.speed_ramp > Tuning.SPRINT_RAMP else &"run")
+		machine.change(&"sprint" if player.speed_ramp > Tuning.SPRINT_RAMP and player.stamina > Tuning.STAMINA.sprint_min else &"run")
 		return
 	if absf(player.velocity.x) < Tuning.IDLE_SPEED or timer > Tuning.SKID_MAX_TIME:
 		machine.change(&"idle")
-
 
 func can_jump() -> bool:
 	return true
