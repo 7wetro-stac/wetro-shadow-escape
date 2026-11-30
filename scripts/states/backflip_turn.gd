@@ -1,10 +1,10 @@
 extends PlayerState
 
-var timer: float = 0.0
-var hero_timer: float = 0.0
-var landed: bool = false
-var target_facing: int = 1
-var start_y: float = 0.0
+var timer := 0.0
+var hero_timer := 0.0
+var landed := false
+var target_facing := 1
+var start_y := 0.0
 
 
 func enter(_previous: StringName) -> void:
@@ -34,8 +34,6 @@ func physics_update(delta: float) -> void:
 			player.velocity = Vector2.ZERO
 			player.hero_pose = true
 			hero_timer = Tuning.HERO_POSE_TIME
-			player.register_trick(&"backflip_turn")
-			player.punch_camera()
 			return
 		if player.global_position.y > start_y + 10.0:
 			machine.change(&"fall")
