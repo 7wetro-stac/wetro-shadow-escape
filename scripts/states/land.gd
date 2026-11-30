@@ -1,11 +1,13 @@
 extends PlayerState
 
-var timer: float = 0.0
+var timer := 0.0
+
 
 func enter(_previous: StringName) -> void:
 	timer = Tuning.LAND_TIME
 	player.flip_angle = 0.0
 	player.hero_pose = false
+
 
 func physics_update(delta: float) -> void:
 	timer -= delta
@@ -18,6 +20,7 @@ func physics_update(delta: float) -> void:
 		return
 	if timer <= 0.0:
 		machine.change(player.next_ground_state())
+
 
 func can_jump() -> bool:
 	return true
