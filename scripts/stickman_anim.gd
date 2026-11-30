@@ -14,6 +14,24 @@ var _dust := DustSystem.new()
 
 func _ready() -> void:
 	_player = get_parent() as Stickman
+	_setup_camera()
+
+
+func _setup_camera() -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		cam = find_child("Camera2D", true, false) as Camera2D
+		if cam != null:
+			cam.make_current()
+	if cam == null:
+		cam = Camera2D.new()
+		cam.name = "Camera2D"
+		cam.position = Vector2(0.0, -32.0)
+		add_child(cam)
+		cam.make_current()
+	cam.zoom = Vector2(1.8, 1.8)
+	cam.position_smoothing_enabled = true
+	cam.position_smoothing_speed = 7.0
 
 
 func _process(delta: float) -> void:
@@ -64,14 +82,15 @@ func _draw() -> void:
 	_draw_shadow()
 	_dust.draw_on(self)
 	var shoulder: Vector2 = pose.neck
+	var facing := _player.facing
 	LimbDraw.limb(self, pose.hip, pose.knee_a, pose.foot_a, 5.0)
+	LimbDraw.shoe(self, pose.foot_a, facing)
 	LimbDraw.arm(self, shoulder, pose.arm_a_upper, pose.arm_a_lower)
-	LimbDraw.limb(self, pose.hip, pose.neck, pose.neck, 6.0)
+	BodyDraw.torso(self, pose)
 	LimbDraw.limb(self, pose.hip, pose.knee_b, pose.foot_b, 5.0)
-	LimbDraw.limb(self, pose.neck, pose.head, pose.head, 4.0)
-	draw_circle(pose.head, Tuning.HEAD_R + 1.5, Tuning.OUTLINE_COLOR)
-	draw_circle(pose.head, Tuning.HEAD_R, Tuning.BODY_COLOR)
-	draw_circle(pose.head + pose.eye, 1.3, Tuning.OUTLINE_COLOR)
+	LimbDraw.shoe(self, pose.foot_b, facing)
+	BodyDraw.head(self, pose)
+	BodyDraw.neck_band(self, pose)
 	LimbDraw.arm(self, shoulder, pose.arm_b_upper, pose.arm_b_lower)
 	if _player.state_name == &"crouch_charge":
 		_draw_charge(pose.head, _player.charge)

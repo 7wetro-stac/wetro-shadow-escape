@@ -1,23 +1,13 @@
-Changed files:
+Body drawing rewrite (task 1 of 4)
 
-scripts/stickman.gd
-scripts/tuning.gd
-scripts/stickman_anim.gd
-scripts/states/player_state.gd
-scripts/states/state_machine.gd
-scripts/states/idle.gd
-scripts/states/run.gd
-scripts/states/sprint.gd
-scripts/states/skid.gd
-scripts/states/jump.gd
-scripts/states/fall.gd
-scripts/states/land.gd
-scripts/states/crouch_charge.gd
-scripts/states/backflip_turn.gd
-scripts/rig/limb_draw.gd
-scripts/rig/pose_util.gd
-scripts/rig/stickman_pose.gd
-scripts/rig/flip_pose.gd
-scripts/rig/dust_system.gd
-scenes/test_level.tscn
-CHANGES.txt
+- Replaced stickman body rendering with draw_line, draw_circle and draw_rect only; no draw_polygon.
+- Limbs now use an outline pass (dark, +4 width) and a fill pass (light grey-white), with thicker upper segments than lower segments.
+- Added round joints at shoulders, elbows, wrists, hips, knees and ankles, plus small circle hands and short thick shoe lines.
+- Added BodyDraw: thick round-capped torso, wider chest section, head with dark hood arcs, lighter face oval, eye dot, and a red neck band as the only color accent.
+- Camera2D now uses zoom 1.8 and position smoothing for smooth follow.
+- Poses, states, joystick, level, physics and gameplay logic are unchanged.
+
+Changed files:
+- scripts/stickman_anim.gd
+- scripts/rig/limb_draw.gd
+- scripts/rig/body_draw.gd (new)
