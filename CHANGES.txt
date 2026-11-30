@@ -1,122 +1,23 @@
-CHANGES.txt — Wetro Shadow Escape upgrade
-==========================================
+Changed files:
 
-All work is inside this folder. Godot 4.3 GDScript, procedural drawing only, no
-image assets. Every script is under 150 lines; folders scripts/states/,
-scripts/rig/, scripts/fx/, scripts/ui/ are used. All tuning numbers live in
-scripts/tuning.gd (Tuning). No godot/downloads were run. export_presets.cfg and
-.github/workflows/android.yml were not touched. Existing features kept: left
-joystick, state machine in scripts/states/, charged jump, backflip turn, warrior
-idle, skid, dust.
-
-Changed/added files
--------------------
-scripts/tuning.gd                  rewritten; every number; compact dicts
-scripts/stickman.gd                extends MovementBase; 2nd joystick; tricks; stamina; landing
-scripts/movement_base.gd           NEW; movement methods
-scripts/virtual_joystick.gd        @export side; multi-touch safe; flick signal
-scripts/stickman_anim.gd           now thin wrapper extending PlayerRig
-scripts/rig/rig.gd                 NEW; class PlayerRig; squash/stretch/easing; tail; dust; trail
-scripts/rig/body_draw.gd           NEW; filled polygon body
-scripts/rig/limb_draw.gd           reworked; tapered filled limbs; rounded joints; rim
-scripts/rig/pose_styles.gd         NEW; poses (incl. torso counter-rotation)
-scripts/rig/pose_climb.gd          NEW; climb/wall/vault poses; hands on ledge
-scripts/rig/stickman_pose.gd       rework; explicit joints; mirror; match states
-scripts/rig/flip_pose.gd           rework; readable tucked flip + dive poses
-scripts/rig/pose_util.gd           2-bone IK; mirror; clamp; smoothing
-scripts/rig/tail_verlet.gd         NEW; 7-point verlet headband tail
-scripts/rig/dust_system.gd         + burst(); foot-contact dust; kept skid dust
-scripts/fx/shadow.gd               NEW; ground shadow scaling/fading with height
-scripts/fx/afterimage_trail.gd     NEW; fading afterimage while sprint/flip
-scripts/fx/player_camera.gd        NEW; zoom 1.8; smooth; lookahead; zoom-out; shake; zoom punch
-scripts/fx/slow_mo.gd              NEW; autoload SlowMo; 0.25s @ 0.4x
-scripts/fx/city_gradient.gd        NEW; dark city gradient
-scripts/fx/city_layer.gd           NEW; procedural building silhouettes
-scripts/fx/platform.gd             NEW; rect platform + rim highlight + rect collision
-scripts/climb_probe.gd             NEW; raycasts ledge/wall/vault
-scripts/landing_eval.gd            NEW; angle; orientation; air-time estimate
-scripts/landing_handler.gd         NEW; landing rules; roll vs stun; scoring hooks
-scripts/climb_handler.gd           NEW; ledge grab; wall slide/run/jump triggers
-scripts/acrobatics.gd              NEW; right-joystick flicks; dive/spin/flip; multi-rotation
-scripts/stamina.gd                 NEW; sprint/climb drain; regen
-scripts/ui/score_keeper.gd         NEW; combo/score; repeat-drop; perfect landing
-scripts/ui/hud.gd                  NEW; style HUD; stamina; charge; combo; score; popup
-scripts/states/*.gd                existing kept + typed; stamina sprint gate
-scripts/states/state_machine.gd    registers new states
-scripts/states/stun.gd             NEW; 0.5s stun
-scripts/states/front_flip.gd       NEW; forward flip; multi-rotation
-scripts/states/air_backflip.gd     NEW; air backflip; multi-rotation
-scripts/states/dive.gd             NEW; superman horizontal; keep forward speed
-scripts/states/spin_dive.gd        NEW; 0.7s full rotation once; ->dive; slowmo
-scripts/states/dive_land.gd        NEW; hands first; short slide; ->roll
-scripts/states/roll.gd             NEW; forward roll; ->stand_up
-scripts/states/stand_up.gd         NEW; ~0.15s recovery (dive total ~0.4s)
-scripts/states/hanging.gd          NEW; ledge hang; up pulls up; down drops
-scripts/states/pull_up.gd          NEW; climb onto ledge; hands on edge
-scripts/states/wall_slide.gd       NEW; short wall slide; wall jump away
-scripts/states/wall_run.gd         NEW; short upward wall run; wall jump
-scripts/states/vault.gd            NEW; auto vault; no speed loss
-scenes/test_level.tscn             rebuilt; camera; 2 parallax; walls; ledges; vault; gap; 2 joysticks; HUD
-project.godot                      + SlowMo autoload
-CHANGES.txt                        this file
-
-PHASE 1 — VISUALS
-- Character ~2.2x: Camera2D zoom 1.8 * rig scale 1.22; capsule scaled 1.22.
-- Camera smooth follow, look-ahead, sprint zoom-out.
-- Body = filled polygons; tapered limbs; rounded joints; shaped torso (wide
-  chest, narrow waist); head + headband; verlet tail (7); fists; shoes; light
-  fill; dark outline; soft cyan rim on lit side.
-- Anticipation + follow-through on jumps; squash & stretch on landing; torso
-  counter-rotation while running; easing on transitions (pose smoothing).
-- Ground shadow ellipse scales/fades with height; fading afterimage while
-  sprinting/flipping; dust on foot contact (+skid dust kept).
-- Dark city gradient; 2 parallax layers of procedural buildings; platforms with
-  rim highlights; level extended: climbable walls, ledges at heights, vaultable
-  low obstacles, gap to cross.
-Simplified: pose micro-offsets remain in rig files; rotation is applied per-pose
-  (not a render transform) for readability; drawn-body non-overlap relies on the
-  gameplay capsule + conservative pose clamping, especially in dive/flip poses.
-
-PHASE 2 — SECOND JOYSTICK + AIR ACROBATICS
-- 2nd bottom-right joystick; same scripts/virtual_joystick.gd; @export side;
-  multi-touch safe & independent from left.
-- Flicks need min speed + min distance + cooldown. NOTE req7 vs req9 both use a
-  forward flick: speed split — fast forward flick -> dive; moderate forward
-  flick -> front flip; backward -> backflip.
-- Dive: horizontal superman, arms forward, keeps forward speed; hands-first
-  landing; automatic forward roll; stand-up ~0.4s; short slide.
-- Spinning flip: in dive, down flick -> 0.7s full rotation once per jump; then
-  hands/roll/stand-up; slow motion + zoom punch.
-- Front flip (forward) / backflip (backward) in air; readable tucked pose;
-  multiple rotations only with enough estimated air time; cooldown.
-- Landing rules: back/head landing -> 0.5s stun; roll prevents stun on high
-  falls; flips readable. Backflip-turn ground feature preserved.
-Simplified: air-time uses a downward ray + projectile estimate; flick uses
-  drag-speed heuristic; left/right not distinguished beyond rects.
-
-PHASE 3 — CLIMBING + ENVIRONMENT
-- Ledge grab near ledge top while air -> hanging both hands; up pulls up;
-  down drops; stamina drain; hands drawn on real ledge edge; climb anim follows
-  contact points (2-bone IK to ledge).
-- Wall slide in air; wall jump away; sprinting into wall at speed -> short wall
-  run upward; wall jump from it.
-- Vault: running into a low obstacle at speed -> automatic vault, no speed loss.
-- One CapsuleShape2D gameplay; rectangle CollisionShape2D platforms/walls;
-  floor snap + safe margin; ceiling stops jumps; drawn body clamped above floor.
-Simplified: ledge/wall/vault use raycasts (no separate collision shapes);
-  vault speed preserved via vx; wall-run short.
-
-PHASE 4 — PRO FEATURES
-- Camera shake on heavy landings; slow motion 0.25s @0.4x on big stunts (dive +
-  spin, flips); subtle zoom punch.
-- Style HUD: combo + score; score for clean flips/rolls/ledge grabs; perfect
-  landing popup; anti-farming (value drops with repetition + combo window).
-- Stamina bar (sprint + climbing); charge bar (charged jump); phone readable;
-  charge still shown on head.
-Simplified: procedural fonts; no extra score popup queue beyond perfect-landing.
-
-PRESERVED
-left joystick; state machine (scripts/states/); charged jump (crouch_charge +
-do_charged_jump + CHARGE_*); backflip turn (backflip_turn); warrior idle;
-skid; dust (DustSystem + skid + contact). Not read/modified:
-export_presets.cfg, .github/workflows/android.yml.
+scripts/stickman.gd
+scripts/tuning.gd
+scripts/stickman_anim.gd
+scripts/states/player_state.gd
+scripts/states/state_machine.gd
+scripts/states/idle.gd
+scripts/states/run.gd
+scripts/states/sprint.gd
+scripts/states/skid.gd
+scripts/states/jump.gd
+scripts/states/fall.gd
+scripts/states/land.gd
+scripts/states/crouch_charge.gd
+scripts/states/backflip_turn.gd
+scripts/rig/limb_draw.gd
+scripts/rig/pose_util.gd
+scripts/rig/stickman_pose.gd
+scripts/rig/flip_pose.gd
+scripts/rig/dust_system.gd
+scenes/test_level.tscn
+CHANGES.txt

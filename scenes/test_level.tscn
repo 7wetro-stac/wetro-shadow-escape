@@ -1,131 +1,118 @@
-[gd_scene load_steps=11 format=3 uid="uid://cwetrolevel"]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/stickman.gd" id="1_stickman"]
 [ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="2_joystick"]
-[ext_resource type="Script" path="res://scripts/rig/rig.gd" id="3_rig"]
-[ext_resource type="Script" path="res://scripts/fx/player_camera.gd" id="4_camera"]
-[ext_resource type="Script" path="res://scripts/fx/shadow.gd" id="5_shadow"]
-[ext_resource type="Script" path="res://scripts/fx/city_gradient.gd" id="6_grad"]
-[ext_resource type="Script" path="res://scripts/fx/city_layer.gd" id="7_city"]
-[ext_resource type="Script" path="res://scripts/fx/platform.gd" id="8_platform"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="9_hud"]
+[ext_resource type="Script" path="res://scripts/stickman_anim.gd" id="3_anim"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(3200, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform1"]
+size = Vector2(240, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform2"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform3"]
+size = Vector2(260, 20)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
-radius = 19.5
-height = 91.2
+radius = 16.0
+height = 76.0
 
 [node name="TestLevel" type="Node2D"]
 
-[node name="CityGradient" type="Node2D" parent="."]
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Sky" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.07, 0.115, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(0, 560)
-script = ExtResource("6_grad")
 
-[node name="FarParallax" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.22, 0.12)
-repeat_size = Vector2(2400, 0)
-[node name="FarLayer" type="Node2D" parent="FarParallax"]
-script = ExtResource("7_city")
-seed_value = 3
-building_color = Color(0.055, 0.065, 0.11, 1)
-min_h = 160.0
-max_h = 320.0
-spacing = 110.0
-base_y = 560.0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+one_way_collision = false
 
-[node name="NearParallax" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.5, 0.22)
-repeat_size = Vector2(2400, 0)
-[node name="NearLayer" type="Node2D" parent="NearParallax"]
-script = ExtResource("7_city")
-seed_value = 9
-building_color = Color(0.08, 0.095, 0.15, 1)
-min_h = 100.0
-max_h = 230.0
-spacing = 120.0
-base_y = 560.0
+[node name="Body" type="Polygon2D" parent="Ground"]
+polygon = PackedVector2Array(-1600, -40, 1600, -40, 1600, 40, -1600, 40)
+color = Color(0.13, 0.16, 0.23, 1)
 
-[node name="GroundLeft" type="StaticBody2D" parent="."]
-position = Vector2(-620, 620)
-script = ExtResource("8_platform")
-size = Vector2(1960, 120)
-
-[node name="GroundRight" type="StaticBody2D" parent="."]
-position = Vector2(760, 620)
-script = ExtResource("8_platform")
-size = Vector2(1720, 120)
+[node name="Top" type="Polygon2D" parent="Ground"]
+polygon = PackedVector2Array(-1600, -40, 1600, -40, 1600, -32, -1600, -32)
+color = Color(0.31, 0.78, 0.52, 1)
 
 [node name="Platform1" type="StaticBody2D" parent="."]
-position = Vector2(-380, 430)
-script = ExtResource("8_platform")
-size = Vector2(240, 22)
+position = Vector2(-380, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_platform1")
+one_way_collision = false
+
+[node name="Body" type="Polygon2D" parent="Platform1"]
+polygon = PackedVector2Array(-120, -10, 120, -10, 120, 10, -120, 10)
+color = Color(0.16, 0.19, 0.27, 1)
+
+[node name="Top" type="Polygon2D" parent="Platform1"]
+polygon = PackedVector2Array(-120, -10, 120, -10, 120, -6, -120, -6)
+color = Color(0.31, 0.78, 0.52, 1)
 
 [node name="Platform2" type="StaticBody2D" parent="."]
-position = Vector2(-20, 350)
-script = ExtResource("8_platform")
-size = Vector2(200, 22)
+position = Vector2(-20, 330)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_platform2")
+one_way_collision = false
+
+[node name="Body" type="Polygon2D" parent="Platform2"]
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+color = Color(0.16, 0.19, 0.27, 1)
+
+[node name="Top" type="Polygon2D" parent="Platform2"]
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, -6, -100, -6)
+color = Color(0.31, 0.78, 0.52, 1)
 
 [node name="Platform3" type="StaticBody2D" parent="."]
-position = Vector2(330, 250)
-script = ExtResource("8_platform")
-size = Vector2(260, 22)
+position = Vector2(360, 240)
 
-[node name="LedgeHigh" type="StaticBody2D" parent="."]
-position = Vector2(560, 150)
-script = ExtResource("8_platform")
-size = Vector2(180, 22)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("RectangleShape2D_platform3")
+one_way_collision = false
 
-[node name="WallClimbLeft" type="StaticBody2D" parent="."]
-position = Vector2(-520, 380)
-script = ExtResource("8_platform")
-size = Vector2(40, 360)
+[node name="Body" type="Polygon2D" parent="Platform3"]
+polygon = PackedVector2Array(-130, -10, 130, -10, 130, 10, -130, 10)
+color = Color(0.16, 0.19, 0.27, 1)
 
-[node name="WallClimbRight" type="StaticBody2D" parent="."]
-position = Vector2(900, 400)
-script = ExtResource("8_platform")
-size = Vector2(40, 320)
-
-[node name="WallTop" type="StaticBody2D" parent="."]
-position = Vector2(900, 230)
-script = ExtResource("8_platform")
-size = Vector2(200, 24)
-
-[node name="VaultLow1" type="StaticBody2D" parent="."]
-position = Vector2(150, 545)
-script = ExtResource("8_platform")
-size = Vector2(70, 30)
-
-[node name="VaultLow2" type="StaticBody2D" parent="."]
-position = Vector2(430, 548)
-script = ExtResource("8_platform")
-size = Vector2(60, 24)
-
-[node name="GapBridge" type="StaticBody2D" parent="."]
-position = Vector2(60, 500)
-script = ExtResource("8_platform")
-size = Vector2(90, 18)
+[node name="Top" type="Polygon2D" parent="Platform3"]
+polygon = PackedVector2Array(-130, -10, 130, -10, 130, -6, -130, -6)
+color = Color(0.31, 0.78, 0.52, 1)
 
 [node name="Player" type="CharacterBody2D" parent="."]
-position = Vector2(0, 514)
+position = Vector2(0, 520)
 script = ExtResource("1_stickman")
 joystick_path = NodePath("../UI/Joystick")
-joystick2_path = NodePath("../UI/JoystickRight")
 
 [node name="Rig" type="Node2D" parent="Player"]
-script = ExtResource("3_rig")
-
-[node name="Shadow" type="Node2D" parent="Player"]
-script = ExtResource("5_shadow")
+script = ExtResource("3_anim")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
-position = Vector2(0, -45.6)
+position = Vector2(0, -38)
 shape = SubResource("CapsuleShape2D_player")
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(0, -120)
-script = ExtResource("4_camera")
-limit_left = -2400
-limit_right = 2400
-limit_top = -900
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_left = -1600
+limit_right = 1600
+limit_top = -700
 limit_bottom = 800
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -137,9 +124,13 @@ anchor_right = 1.0
 offset_top = 14.0
 offset_bottom = 44.0
 grow_horizontal = 2
-text = "Left stick move/jump/charge  |  Right stick: fast forward=dive, down=spin, fwd=flip, back=backflip  |  Walls: slide/jump/run  |  Ledges: grab, up=pull, down=drop  |  Vault at speed"
+text = "Drag to run  |  Push far to sprint  |  Up to jump  |  Reverse at speed to backflip  |  Hold down to charge, release to launch"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_color = Color(0.82, 0.9, 1, 0.95)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.07, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
 mouse_filter = 2
 
 [node name="Joystick" type="Control" parent="UI"]
@@ -153,28 +144,3 @@ offset_bottom = -30.0
 grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("2_joystick")
-side = "left"
-
-[node name="JoystickRight" type="Control" parent="UI"]
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = -250.0
-offset_top = -250.0
-offset_right = -30.0
-offset_bottom = -30.0
-grow_vertical = 0
-grow_horizontal = 0
-mouse_filter = 2
-script = ExtResource("2_joystick")
-side = "right"
-
-[node name="HUD" type="Control" parent="UI"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("9_hud")
