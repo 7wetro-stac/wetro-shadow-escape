@@ -1,10 +1,8 @@
 extends PlayerState
 
-
 func enter(_previous: StringName) -> void:
 	player.flip_angle = 0.0
 	player.hero_pose = false
-
 
 func physics_update(delta: float) -> void:
 	player.decelerate(delta, Tuning.IDLE_FRICTION)
@@ -16,8 +14,7 @@ func physics_update(delta: float) -> void:
 		return
 	if player.input_dir != 0.0:
 		player.facing = int(player.input_dir)
-		machine.change(&"sprint" if player.speed_ramp > Tuning.SPRINT_RAMP else &"run")
-
+		machine.change(&"sprint" if player.speed_ramp > Tuning.SPRINT_RAMP and player.stamina > Tuning.STAMINA.sprint_min else &"run")
 
 func can_jump() -> bool:
 	return true
