@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 jobs:
   build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.3
@@ -37,3 +39,14 @@ jobs:
           name: wetro-apk
           path: build/wetro.apk
           if-no-files-found: error
+      - name: Publish release
+        continue-on-error: true
+        uses: ncipollo/release-action@v1
+        with:
+          tag: latest
+          name: Latest build
+          artifacts: build/wetro.apk
+          allowUpdates: true
+          replacesArtifacts: true
+          makeLatest: true
+          token: ${{ secrets.GITHUB_TOKEN }}
